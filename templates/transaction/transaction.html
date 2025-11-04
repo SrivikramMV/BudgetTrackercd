@@ -1,0 +1,301 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="page-title">Transactions</h1>
+            <p class="page-subtitle">Manage your income and expenses</p>
+        </div>
+        <button class="btn btn-primary" onclick="toggleAddForm()">
+            + Add Transaction
+        </button>
+    </div>
+</div>
+
+<!-- Add Transaction Form (Hidden by default) -->
+<div id="addTransactionForm" style="display: none; margin-bottom: var(--spacing-2xl);">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Add New Transaction</h2>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <input type="text" name="description" class="form-input" placeholder="e.g., Grocery shopping" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Amount</label>
+                        <input type="number" name="amount" class="form-input" placeholder="0.00" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Type</label>
+                        <select name="type" class="form-select" required>
+                            <option value="">Select type...</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select name="category" class="form-select" required>
+                            <option value="">Select category...</option>
+                            <option value="food">Food & Dining</option>
+                            <option value="transportation">Transportation</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="salary">Salary</option>
+                            <option value="freelance">Freelance</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Date</label>
+                        <input type="date" name="date" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Payment Method</label>
+                        <select name="payment_method" class="form-select">
+                            <option value="">Select method...</option>
+                            <option value="cash">Cash</option>
+                            <option value="credit">Credit Card</option>
+                            <option value="debit">Debit Card</option>
+                            <option value="bank">Bank Transfer</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Notes (Optional)</label>
+                    <textarea name="notes" class="form-textarea" placeholder="Add any additional notes..."></textarea>
+                </div>
+
+                <div class="flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Save Transaction
+                    </button>
+                    <button type="button" class="btn btn-ghost" onclick="toggleAddForm()">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card" style="margin-bottom: var(--spacing-lg);">
+    <div class="card-body" style="padding: var(--spacing-lg) var(--spacing-xl);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md); align-items: end;">
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Filter by Type</label>
+                <select class="form-select">
+                    <option value="">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Filter by Category</label>
+                <select class="form-select">
+                    <option value="">All Categories</option>
+                    <option value="food">Food & Dining</option>
+                    <option value="transportation">Transportation</option>
+                    <option value="utilities">Utilities</option>
+                    <option value="entertainment">Entertainment</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Date Range</label>
+                <select class="form-select">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                    <option value="custom">Custom Range</option>
+                </select>
+            </div>
+
+            <button class="btn btn-outline">
+                Apply Filters
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Transactions Table -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">All Transactions</h2>
+    </div>
+    <div class="card-body" style="padding: 0;">
+        <div class="table-container" style="border: none; box-shadow: none;">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Payment Method</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nov 02, 2025</td>
+                        <td>
+                            <strong>Grocery Shopping</strong>
+                            <p style="font-size: 0.75rem; color: var(--slate-500); margin: 0;">Weekly groceries</p>
+                        </td>
+                        <td><span class="badge badge-warning">Food</span></td>
+                        <td><span class="badge badge-danger">Expense</span></td>
+                        <td style="color: var(--danger); font-weight: 700; font-size: 1rem;">-$125.50</td>
+                        <td>Credit Card</td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                                <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Nov 01, 2025</td>
+                        <td>
+                            <strong>Salary Deposit</strong>
+                            <p style="font-size: 0.75rem; color: var(--slate-500); margin: 0;">Monthly salary</p>
+                        </td>
+                        <td><span class="badge badge-success">Salary</span></td>
+                        <td><span class="badge badge-success">Income</span></td>
+                        <td style="color: var(--success); font-weight: 700; font-size: 1rem;">+$4,500.00</td>
+                        <td>Bank Transfer</td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                                <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Oct 31, 2025</td>
+                        <td>
+                            <strong>Electric Bill</strong>
+                            <p style="font-size: 0.75rem; color: var(--slate-500); margin: 0;">October electricity</p>
+                        </td>
+                        <td><span class="badge badge-info">Utilities</span></td>
+                        <td><span class="badge badge-danger">Expense</span></td>
+                        <td style="color: var(--danger); font-weight: 700; font-size: 1rem;">-$85.00</td>
+                        <td>Bank Transfer</td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                                <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Oct 30, 2025</td>
+                        <td>
+                            <strong>Coffee Shop</strong>
+                            <p style="font-size: 0.75rem; color: var(--slate-500); margin: 0;">Morning coffee</p>
+                        </td>
+                        <td><span class="badge badge-warning">Food</span></td>
+                        <td><span class="badge badge-danger">Expense</span></td>
+                        <td style="color: var(--danger); font-weight: 700; font-size: 1rem;">-$5.50</td>
+                        <td>Cash</td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                                <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Oct 29, 2025</td>
+                        <td>
+                            <strong>Freelance Payment</strong>
+                            <p style="font-size: 0.75rem; color: var(--slate-500); margin: 0;">Website design project</p>
+                        </td>
+                        <td><span class="badge badge-success">Freelance</span></td>
+                        <td><span class="badge badge-success">Income</span></td>
+                        <td style="color: var(--success); font-weight: 700; font-size: 1rem;">+$1,200.00</td>
+                        <td>Bank Transfer</td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                                <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Oct 28, 2025</td>
+                        <td>
+                            <strong>Gas Station</strong>
+                            <p style="font-size: 0.75rem; color: var(--slate-500); margin: 0;">Fuel for car</p>
+                        </td>
+                        <td><span class="badge badge-primary">Transportation</span></td>
+                        <td><span class="badge badge-danger">Expense</span></td>
+                        <td style="color: var(--danger); font-weight: 700; font-size: 1rem;">-$45.00</td>
+                        <td>Debit Card</td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                                <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Oct 27, 2025</td>
+                        <td>
+                            <strong>Netflix Subscription</strong>
+                            <p style="font-size: 0.75rem; color: var(--slate-500); margin: 0;">Monthly streaming</p>
+                        </td>
+                        <td><span class="badge badge-info">Entertainment</span></td>
+                        <td><span class="badge badge-danger">Expense</span></td>
+                        <td style="color: var(--danger); font-weight: 700; font-size: 1rem;">-$15.99</td>
+                        <td>Credit Card</td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                                <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="flex justify-between items-center">
+            <p style="font-size: 0.875rem; color: var(--slate-600);">Showing 7 of 47 transactions</p>
+            <div class="flex gap-2">
+                <button class="btn btn-ghost btn-sm">Previous</button>
+                <button class="btn btn-ghost btn-sm">Next</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleAddForm() {
+    const form = document.getElementById('addTransactionForm');
+    if (form.style.display === 'none') {
+        form.style.display = 'block';
+        form.scrollIntoView({ behavior: 'smooth' });
+    } else {
+        form.style.display = 'none';
+    }
+}
+</script>
+
+{% endblock %}

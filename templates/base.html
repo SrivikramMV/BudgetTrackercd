@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Budget Tracker{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <!-- Brand -->
+            <a href="{{ url_for('main.main') }}" class="navbar-brand">
+                <div class="brand-mark">BT</div>
+                <div class="brand-text">
+                    <span class="brand-title">Budget Tracker</span>
+                    <span class="brand-subtitle">Plan | Track | Grow</span>
+                </div>
+            </a>
+
+            <!-- Navigation Menu -->
+            <div class="navbar-menu">
+                <a href="{{ url_for('main.main') }}" class="navbar-item">
+                    Home
+                </a>
+                <a href="{{ url_for('transaction.transaction') }}" class="navbar-item">
+                    Transactions
+                </a>
+                <a href="{{ url_for('category.category') }}" class="navbar-item">
+                    Categories
+                </a>
+                <a href="{{ url_for('analytics.analytics') }}" class="navbar-item">
+                    Analytics
+                </a>
+                <a href="{{ url_for('auth.account') }}" class="navbar-item">
+                    Account
+                </a>
+                <a href="{{ url_for('auth.login') }}" class="navbar-item logout">
+                    Log Out
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+
+</html>

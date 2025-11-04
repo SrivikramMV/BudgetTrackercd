@@ -1,0 +1,406 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="page-title">Categories</h1>
+            <p class="page-subtitle">Organize your transactions with custom categories</p>
+        </div>
+        <button class="btn btn-primary" onclick="toggleAddForm()">
+            + Add Category
+        </button>
+    </div>
+</div>
+
+<!-- Add Category Form (Hidden by default) -->
+<div id="addCategoryForm" style="display: none; margin-bottom: var(--spacing-2xl);">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Create New Category</h2>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label class="form-label">Category Name</label>
+                        <input type="text" name="name" class="form-input" placeholder="e.g., Food & Dining" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Type</label>
+                        <select name="type" class="form-select" required>
+                            <option value="">Select type...</option>
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Icon</label>
+                        <select name="icon" class="form-select">
+                            <option value="🍕">🍕 Food</option>
+                            <option value="🚗">🚗 Transportation</option>
+                            <option value="💡">💡 Utilities</option>
+                            <option value="🎮">🎮 Entertainment</option>
+                            <option value="🏥">🏥 Healthcare</option>
+                            <option value="🎓">🎓 Education</option>
+                            <option value="🏠">🏠 Housing</option>
+                            <option value="💰">💰 Income</option>
+                            <option value="📊">📊 Business</option>
+                            <option value="✈️">✈️ Travel</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Color</label>
+                        <select name="color" class="form-select">
+                            <option value="primary">Primary (Indigo)</option>
+                            <option value="secondary">Secondary (Cyan)</option>
+                            <option value="success">Success (Green)</option>
+                            <option value="warning">Warning (Yellow)</option>
+                            <option value="danger">Danger (Red)</option>
+                            <option value="info">Info (Blue)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description (Optional)</label>
+                    <textarea name="description" class="form-textarea" placeholder="Brief description of this category..."></textarea>
+                </div>
+
+                <div class="flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Create Category
+                    </button>
+                    <button type="button" class="btn btn-ghost" onclick="toggleAddForm()">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Category Stats -->
+<div class="stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+    <div class="stat-card">
+        <div class="stat-label">
+            <div class="stat-icon primary">📂</div>
+            Total Categories
+        </div>
+        <div class="stat-value">12</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">
+            <div class="stat-icon warning">↓</div>
+            Expense Categories
+        </div>
+        <div class="stat-value">8</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">
+            <div class="stat-icon accent">↑</div>
+            Income Categories
+        </div>
+        <div class="stat-value">4</div>
+    </div>
+</div>
+
+<!-- Categories Grid -->
+<div style="margin-bottom: var(--spacing-2xl);">
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--slate-900); margin-bottom: var(--spacing-lg);">Expense Categories</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--spacing-lg);">
+        <!-- Category Card 1 -->
+        <div class="card">
+            <div class="card-body">
+                <div class="flex justify-between items-start" style="margin-bottom: var(--spacing-md);">
+                    <div class="flex items-center gap-3">
+                        <div style="width: 56px; height: 56px; border-radius: var(--radius-xl); background: rgba(245, 158, 11, 0.1); display: flex; align-items: center; justify-content: center; font-size: 1.75rem;">
+                            🍕
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.25rem;">Food & Dining</h3>
+                            <span class="badge badge-warning">Expense</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.25rem;">
+                        <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                        <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.875rem; color: var(--slate-600); margin-bottom: var(--spacing-md);">
+                    Meals, groceries, and dining out
+                </p>
+
+                <div class="divider" style="margin: var(--spacing-md) 0;"></div>
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">This Month</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">$850.00</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">Transactions</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">24</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Card 2 -->
+        <div class="card">
+            <div class="card-body">
+                <div class="flex justify-between items-start" style="margin-bottom: var(--spacing-md);">
+                    <div class="flex items-center gap-3">
+                        <div style="width: 56px; height: 56px; border-radius: var(--radius-xl); background: rgba(79, 70, 229, 0.1); display: flex; align-items: center; justify-content: center; font-size: 1.75rem;">
+                            🚗
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.25rem;">Transportation</h3>
+                            <span class="badge badge-primary">Expense</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.25rem;">
+                        <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                        <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.875rem; color: var(--slate-600); margin-bottom: var(--spacing-md);">
+                    Gas, public transit, and ride-sharing
+                </p>
+
+                <div class="divider" style="margin: var(--spacing-md) 0;"></div>
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">This Month</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">$420.00</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">Transactions</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">12</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Card 3 -->
+        <div class="card">
+            <div class="card-body">
+                <div class="flex justify-between items-start" style="margin-bottom: var(--spacing-md);">
+                    <div class="flex items-center gap-3">
+                        <div style="width: 56px; height: 56px; border-radius: var(--radius-xl); background: rgba(59, 130, 246, 0.1); display: flex; align-items: center; justify-content: center; font-size: 1.75rem;">
+                            💡
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.25rem;">Utilities</h3>
+                            <span class="badge badge-info">Expense</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.25rem;">
+                        <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                        <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.875rem; color: var(--slate-600); margin-bottom: var(--spacing-md);">
+                    Electricity, water, internet, phone
+                </p>
+
+                <div class="divider" style="margin: var(--spacing-md) 0;"></div>
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">This Month</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">$320.00</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">Transactions</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">6</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Card 4 -->
+        <div class="card">
+            <div class="card-body">
+                <div class="flex justify-between items-start" style="margin-bottom: var(--spacing-md);">
+                    <div class="flex items-center gap-3">
+                        <div style="width: 56px; height: 56px; border-radius: var(--radius-xl); background: rgba(245, 158, 11, 0.1); display: flex; align-items: center; justify-content: center; font-size: 1.75rem;">
+                            🎮
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.25rem;">Entertainment</h3>
+                            <span class="badge badge-warning">Expense</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.25rem;">
+                        <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                        <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.875rem; color: var(--slate-600); margin-bottom: var(--spacing-md);">
+                    Movies, games, and subscriptions
+                </p>
+
+                <div class="divider" style="margin: var(--spacing-md) 0;"></div>
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">This Month</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">$180.00</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">Transactions</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">8</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Card 5 -->
+        <div class="card">
+            <div class="card-body">
+                <div class="flex justify-between items-start" style="margin-bottom: var(--spacing-md);">
+                    <div class="flex items-center gap-3">
+                        <div style="width: 56px; height: 56px; border-radius: var(--radius-xl); background: rgba(239, 68, 68, 0.1); display: flex; align-items: center; justify-content: center; font-size: 1.75rem;">
+                            🏥
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.25rem;">Healthcare</h3>
+                            <span class="badge badge-danger">Expense</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.25rem;">
+                        <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                        <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.875rem; color: var(--slate-600); margin-bottom: var(--spacing-md);">
+                    Doctor visits, medicine, insurance
+                </p>
+
+                <div class="divider" style="margin: var(--spacing-md) 0;"></div>
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">This Month</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">$250.00</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">Transactions</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">3</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Income Categories -->
+<div>
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--slate-900); margin-bottom: var(--spacing-lg);">Income Categories</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--spacing-lg);">
+        <!-- Income Category 1 -->
+        <div class="card">
+            <div class="card-body">
+                <div class="flex justify-between items-start" style="margin-bottom: var(--spacing-md);">
+                    <div class="flex items-center gap-3">
+                        <div style="width: 56px; height: 56px; border-radius: var(--radius-xl); background: rgba(16, 185, 129, 0.1); display: flex; align-items: center; justify-content: center; font-size: 1.75rem;">
+                            💰
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.25rem;">Salary</h3>
+                            <span class="badge badge-success">Income</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.25rem;">
+                        <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                        <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.875rem; color: var(--slate-600); margin-bottom: var(--spacing-md);">
+                    Regular employment income
+                </p>
+
+                <div class="divider" style="margin: var(--spacing-md) 0;"></div>
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">This Month</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--success);">$4,500.00</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">Transactions</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">2</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Income Category 2 -->
+        <div class="card">
+            <div class="card-body">
+                <div class="flex justify-between items-start" style="margin-bottom: var(--spacing-md);">
+                    <div class="flex items-center gap-3">
+                        <div style="width: 56px; height: 56px; border-radius: var(--radius-xl); background: rgba(16, 185, 129, 0.1); display: flex; align-items: center; justify-content: center; font-size: 1.75rem;">
+                            📊
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.25rem;">Freelance</h3>
+                            <span class="badge badge-success">Income</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.25rem;">
+                        <button class="btn btn-sm btn-ghost" title="Edit">✏️</button>
+                        <button class="btn btn-sm btn-ghost" title="Delete">🗑️</button>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.875rem; color: var(--slate-600); margin-bottom: var(--spacing-md);">
+                    Freelance projects and consulting
+                </p>
+
+                <div class="divider" style="margin: var(--spacing-md) 0;"></div>
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">This Month</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--success);">$1,200.00</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 0.25rem;">Transactions</p>
+                        <p style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">3</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleAddForm() {
+    const form = document.getElementById('addCategoryForm');
+    if (form.style.display === 'none') {
+        form.style.display = 'block';
+        form.scrollIntoView({ behavior: 'smooth' });
+    } else {
+        form.style.display = 'none';
+    }
+}
+</script>
+
+{% endblock %}

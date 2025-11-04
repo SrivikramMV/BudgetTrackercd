@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 4rem auto;">
+    <!-- Page Header -->
+    <div class="page-header text-center">
+        <h1 class="page-title">Create Account</h1>
+        <p class="page-subtitle">Start tracking your finances today</p>
+    </div>
+
+    <!-- Register Card -->
+    <div class="card">
+        <div class="card-body">
+            <form method="POST">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="name" class="form-input" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-input" placeholder="you@example.com" required>
+                    <p class="form-hint">We'll never share your email with anyone else.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-input" placeholder="Create a strong password" required>
+                    <p class="form-hint">Must be at least 8 characters long.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" name="confirm_password" class="form-input" placeholder="Confirm your password" required>
+                </div>
+
+                <div style="margin-bottom: var(--spacing-lg);">
+                    <label style="display: flex; align-items: flex-start; gap: var(--spacing-sm); cursor: pointer;">
+                        <input type="checkbox" name="terms" required style="width: 16px; height: 16px; margin-top: 2px; cursor: pointer;">
+                        <span style="font-size: 0.875rem; color: var(--slate-600);">
+                            I agree to the <a href="#" style="color: var(--primary-600); text-decoration: none; font-weight: 600;">Terms of Service</a>
+                            and <a href="#" style="color: var(--primary-600); text-decoration: none; font-weight: 600;">Privacy Policy</a>
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="divider"></div>
+
+            <p class="text-center" style="font-size: 0.875rem; color: var(--slate-600);">
+                Already have an account?
+                <a href="{{ url_for('auth.login') }}" style="color: var(--primary-600); font-weight: 600; text-decoration: none;">Sign in</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

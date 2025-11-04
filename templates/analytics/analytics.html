@@ -1,0 +1,322 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="page-title">Analytics & Reports</h1>
+            <p class="page-subtitle">Visualize your financial data and insights</p>
+        </div>
+        <div class="flex gap-2">
+            <select class="form-select" style="width: auto;">
+                <option>Last 30 Days</option>
+                <option>Last 90 Days</option>
+                <option>Last 6 Months</option>
+                <option>Last Year</option>
+                <option>All Time</option>
+            </select>
+            <button class="btn btn-primary">
+                📊 Export Report
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Key Metrics -->
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-label">
+            <div class="stat-icon primary">💵</div>
+            Total Income
+        </div>
+        <div class="stat-value">$24,500.00</div>
+        <div class="stat-change positive">↑ 15.3% vs last month</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">
+            <div class="stat-icon warning">💳</div>
+            Total Expenses
+        </div>
+        <div class="stat-value">$12,250.00</div>
+        <div class="stat-change negative">↑ 8.2% vs last month</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">
+            <div class="stat-icon accent">📈</div>
+            Net Savings
+        </div>
+        <div class="stat-value">$12,250.00</div>
+        <div class="stat-change positive">↑ 22.4% vs last month</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">
+            <div class="stat-icon secondary">🎯</div>
+            Savings Rate
+        </div>
+        <div class="stat-value">50%</div>
+        <div class="stat-change positive">↑ 5 points vs last month</div>
+    </div>
+</div>
+
+<!-- Main Charts -->
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl);">
+    <!-- Income vs Expenses Chart -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Income vs Expenses</h2>
+        </div>
+        <div class="card-body">
+            <!-- Placeholder for chart - would integrate with Chart.js or similar -->
+            <div style="background: linear-gradient(180deg, var(--slate-50) 0%, white 100%); border-radius: var(--radius-lg); padding: var(--spacing-2xl); text-align: center; min-height: 300px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                <!-- Simple bar chart visualization -->
+                <div style="display: flex; align-items: flex-end; justify-content: space-around; width: 100%; height: 250px; gap: var(--spacing-sm);">
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: 100%; background: var(--gradient-primary); border-radius: var(--radius-md) var(--radius-md) 0 0; height: 60%;"></div>
+                        <span style="font-size: 0.75rem; color: var(--slate-600); margin-top: var(--spacing-sm);">Jan</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: 100%; background: var(--gradient-secondary); border-radius: var(--radius-md) var(--radius-md) 0 0; height: 75%;"></div>
+                        <span style="font-size: 0.75rem; color: var(--slate-600); margin-top: var(--spacing-sm);">Feb</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: 100%; background: var(--gradient-primary); border-radius: var(--radius-md) var(--radius-md) 0 0; height: 85%;"></div>
+                        <span style="font-size: 0.75rem; color: var(--slate-600); margin-top: var(--spacing-sm);">Mar</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: 100%; background: var(--gradient-secondary); border-radius: var(--radius-md) var(--radius-md) 0 0; height: 70%;"></div>
+                        <span style="font-size: 0.75rem; color: var(--slate-600); margin-top: var(--spacing-sm);">Apr</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: 100%; background: var(--gradient-primary); border-radius: var(--radius-md) var(--radius-md) 0 0; height: 90%;"></div>
+                        <span style="font-size: 0.75rem; color: var(--slate-600); margin-top: var(--spacing-sm);">May</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: 100%; background: var(--gradient-secondary); border-radius: var(--radius-md) var(--radius-md) 0 0; height: 65%;"></div>
+                        <span style="font-size: 0.75rem; color: var(--slate-600); margin-top: var(--spacing-sm);">Jun</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center gap-3" style="margin-top: var(--spacing-lg);">
+                <div class="flex items-center gap-2">
+                    <div style="width: 16px; height: 16px; background: var(--gradient-primary); border-radius: var(--radius-sm);"></div>
+                    <span style="font-size: 0.875rem; color: var(--slate-600);">Income</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div style="width: 16px; height: 16px; background: var(--gradient-secondary); border-radius: var(--radius-sm);"></div>
+                    <span style="font-size: 0.875rem; color: var(--slate-600);">Expenses</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Breakdown -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Expense Breakdown</h2>
+        </div>
+        <div class="card-body">
+            <!-- Donut chart visualization -->
+            <div style="position: relative; width: 200px; height: 200px; margin: 0 auto var(--spacing-lg);">
+                <div style="width: 200px; height: 200px; border-radius: 50%; background: conic-gradient(from 0deg, var(--primary-600) 0deg 108deg, var(--secondary-500) 108deg 180deg, var(--accent-500) 180deg 252deg, var(--warning) 252deg 306deg, var(--danger) 306deg 360deg); position: relative;">
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 120px; height: 120px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                        <span style="font-size: 0.75rem; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.05em;">Total</span>
+                        <span style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">$4,250</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--spacing-sm);">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <div style="width: 12px; height: 12px; background: var(--primary-600); border-radius: 50%;"></div>
+                        <span style="font-size: 0.875rem; color: var(--slate-600);">Food</span>
+                    </div>
+                    <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-900);">30%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <div style="width: 12px; height: 12px; background: var(--secondary-500); border-radius: 50%;"></div>
+                        <span style="font-size: 0.875rem; color: var(--slate-600);">Transport</span>
+                    </div>
+                    <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-900);">20%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <div style="width: 12px; height: 12px; background: var(--accent-500); border-radius: 50%;"></div>
+                        <span style="font-size: 0.875rem; color: var(--slate-600);">Utilities</span>
+                    </div>
+                    <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-900);">20%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <div style="width: 12px; height: 12px; background: var(--warning); border-radius: 50%;"></div>
+                        <span style="font-size: 0.875rem; color: var(--slate-600);">Entertainment</span>
+                    </div>
+                    <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-900);">15%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <div style="width: 12px; height: 12px; background: var(--danger); border-radius: 50%;"></div>
+                        <span style="font-size: 0.875rem; color: var(--slate-600);">Others</span>
+                    </div>
+                    <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-900);">15%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Spending Trends -->
+<div class="card" style="margin-bottom: var(--spacing-2xl);">
+    <div class="card-header">
+        <h2 class="card-title">Monthly Spending Trends</h2>
+    </div>
+    <div class="card-body">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--spacing-lg);">
+            <div style="text-align: center; padding: var(--spacing-lg); border-radius: var(--radius-lg); background: linear-gradient(180deg, rgba(79, 70, 229, 0.05) 0%, transparent 100%);">
+                <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: var(--spacing-sm); text-transform: uppercase; letter-spacing: 0.05em;">Average Daily</p>
+                <p style="font-size: 1.75rem; font-weight: 800; color: var(--primary-600); margin-bottom: var(--spacing-xs);">$142</p>
+                <p style="font-size: 0.75rem; color: var(--slate-600);">Spending</p>
+            </div>
+
+            <div style="text-align: center; padding: var(--spacing-lg); border-radius: var(--radius-lg); background: linear-gradient(180deg, rgba(6, 182, 212, 0.05) 0%, transparent 100%);">
+                <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: var(--spacing-sm); text-transform: uppercase; letter-spacing: 0.05em;">Top Category</p>
+                <p style="font-size: 1.75rem; font-weight: 800; color: var(--secondary-500); margin-bottom: var(--spacing-xs);">🍕</p>
+                <p style="font-size: 0.75rem; color: var(--slate-600);">Food & Dining</p>
+            </div>
+
+            <div style="text-align: center; padding: var(--spacing-lg); border-radius: var(--radius-lg); background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, transparent 100%);">
+                <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: var(--spacing-sm); text-transform: uppercase; letter-spacing: 0.05em;">Transactions</p>
+                <p style="font-size: 1.75rem; font-weight: 800; color: var(--accent-500); margin-bottom: var(--spacing-xs);">247</p>
+                <p style="font-size: 0.75rem; color: var(--slate-600);">This Month</p>
+            </div>
+
+            <div style="text-align: center; padding: var(--spacing-lg); border-radius: var(--radius-lg); background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, transparent 100%);">
+                <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: var(--spacing-sm); text-transform: uppercase; letter-spacing: 0.05em;">Largest Purchase</p>
+                <p style="font-size: 1.75rem; font-weight: 800; color: var(--warning); margin-bottom: var(--spacing-xs);">$850</p>
+                <p style="font-size: 0.75rem; color: var(--slate-600);">Rent Payment</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Reports -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+    <!-- Top Merchants -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Top Merchants</h2>
+        </div>
+        <div class="card-body">
+            <div style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.9375rem; font-weight: 600; color: var(--slate-900);">Whole Foods Market</p>
+                        <p style="font-size: 0.75rem; color: var(--slate-500);">12 transactions</p>
+                    </div>
+                    <span style="font-size: 1rem; font-weight: 700; color: var(--slate-900);">$420.00</span>
+                </div>
+
+                <div class="divider" style="margin: 0;"></div>
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.9375rem; font-weight: 600; color: var(--slate-900);">Shell Gas Station</p>
+                        <p style="font-size: 0.75rem; color: var(--slate-500);">8 transactions</p>
+                    </div>
+                    <span style="font-size: 1rem; font-weight: 700; color: var(--slate-900);">$280.00</span>
+                </div>
+
+                <div class="divider" style="margin: 0;"></div>
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.9375rem; font-weight: 600; color: var(--slate-900);">Amazon</p>
+                        <p style="font-size: 0.75rem; color: var(--slate-500);">15 transactions</p>
+                    </div>
+                    <span style="font-size: 1rem; font-weight: 700; color: var(--slate-900);">$245.00</span>
+                </div>
+
+                <div class="divider" style="margin: 0;"></div>
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.9375rem; font-weight: 600; color: var(--slate-900);">Starbucks</p>
+                        <p style="font-size: 0.75rem; color: var(--slate-500);">24 transactions</p>
+                    </div>
+                    <span style="font-size: 1rem; font-weight: 700; color: var(--slate-900);">$168.00</span>
+                </div>
+
+                <div class="divider" style="margin: 0;"></div>
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p style="font-size: 0.9375rem; font-weight: 600; color: var(--slate-900);">Netflix</p>
+                        <p style="font-size: 0.75rem; color: var(--slate-500);">1 transaction</p>
+                    </div>
+                    <span style="font-size: 1rem; font-weight: 700; color: var(--slate-900);">$15.99</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget Performance -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Budget Performance</h2>
+        </div>
+        <div class="card-body">
+            <div style="display: flex; flex-direction: column; gap: var(--spacing-lg);">
+                <div>
+                    <div class="flex justify-between" style="margin-bottom: var(--spacing-sm);">
+                        <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-700);">🍕 Food & Dining</span>
+                        <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-900);">$850 / $1,000</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;"></div>
+                    </div>
+                    <p style="font-size: 0.75rem; color: var(--warning); margin-top: var(--spacing-xs);">⚠️ 85% used - watch spending!</p>
+                </div>
+
+                <div>
+                    <div class="flex justify-between" style="margin-bottom: var(--spacing-sm);">
+                        <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-700);">🚗 Transportation</span>
+                        <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-900);">$420 / $600</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%; background: var(--gradient-secondary);"></div>
+                    </div>
+                    <p style="font-size: 0.75rem; color: var(--success); margin-top: var(--spacing-xs);">✓ On track</p>
+                </div>
+
+                <div>
+                    <div class="flex justify-between" style="margin-bottom: var(--spacing-sm);">
+                        <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-700);">💡 Utilities</span>
+                        <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-900);">$320 / $400</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%; background: linear-gradient(135deg, var(--accent-500) 0%, var(--accent-600) 100%);"></div>
+                    </div>
+                    <p style="font-size: 0.75rem; color: var(--success); margin-top: var(--spacing-xs);">✓ On track</p>
+                </div>
+
+                <div>
+                    <div class="flex justify-between" style="margin-bottom: var(--spacing-sm);">
+                        <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-700);">🎮 Entertainment</span>
+                        <span style="font-size: 0.875rem; font-weight: 600; color: var(--slate-900);">$180 / $300</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%; background: linear-gradient(135deg, var(--warning) 0%, #d97706 100%);"></div>
+                    </div>
+                    <p style="font-size: 0.75rem; color: var(--success); margin-top: var(--spacing-xs);">✓ Well below budget!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
